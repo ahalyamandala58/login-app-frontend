@@ -5,10 +5,10 @@ import { useNavigate } from "react-router-dom";
 const Login = () => {
   const [user, setUser] = useState({
     email: "",
-    password: ""
+    password: "",
   });
 
-const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setUser({ ...user, [e.target.name]: e.target.value });
@@ -24,10 +24,6 @@ const navigate = useNavigate();
         const data = await response.json();
         alert("Login Successful!");
         console.log(data);
-
-        // If JWT comes from backend:
-        // localStorage.setItem("token", data.token);
-
       } else {
         alert("Invalid Credentials");
       }
@@ -37,21 +33,56 @@ const navigate = useNavigate();
   };
 
   return (
-    <div className="container">
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <input name="email" placeholder="Email" onChange={handleChange} /><br />
-        <input name="password" type="password" placeholder="Password" onChange={handleChange} /><br />
-        <button type="submit">Login</button>
-      </form>
+    <div
+      className="container d-flex justify-content-center align-items-center"
+      style={{ minHeight: "100vh" }}
+    >
+      <div className="card shadow-lg p-4" style={{ width: "400px" }}>
+        <h2 className="text-center mb-4">Login</h2>
 
-        {/* 👇 Register button */}
-            <p>
-              Don't have an account?{" "}
-              <button type="button" onClick={() => navigate("/register")}>
-                Register
-              </button>
-            </p>
+        <form onSubmit={handleSubmit}>
+          <div className="mb-3">
+            <label className="form-label">Email</label>
+            <input
+              type="email"
+              name="email"
+              className="form-control"
+              placeholder="Enter Email"
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="mb-3">
+            <label className="form-label">Password</label>
+            <input
+              type="password"
+              name="password"
+              className="form-control"
+              placeholder="Enter Password"
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <button type="submit" className="btn btn-primary w-100">
+            Login
+          </button>
+        </form>
+
+        <div className="text-center mt-3">
+          <p>
+            Don't have an account?
+            <button
+              type="button"
+              className="btn btn-link text-decoration-none"
+              onClick={() => navigate("/register")}
+            >
+              Register
+            </button>
+          </p>
+        </div>
+      </div>
     </div>
   );
 };
